@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>서영공주가게</title>
-<meta name="claude:search" content="A Korean dress-up and makeup game for young children. Pick a cartoon friend, paint lipstick, blush, eyeshadow and glitter with a finger, then choose hair, accessories, clothes and a background, and keep the finished photo in an album. Bright pink and butter yellow salon look with large picture buttons. Also: makeover game, princess dress up, 화장 게임, 옷 입히기, 꾸미기. A photo can be turned into a cartoon avatar on the device.">
+<meta name="claude:search" content="A Korean dress-up and makeup game for young children. Pick a cartoon friend, paint lipstick, blush, eyeshadow and glitter with a finger, then choose hair, accessories, clothes and a background, and keep the finished photo in an album. Bright pink and butter yellow salon look with large picture buttons. Also: makeover game, princess dress up, 화장 게임, 옷 입히기, 꾸미기. The player's own face, from the camera or a photo, can sit in the cartoon princess; it stays on the device.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
@@ -108,11 +108,11 @@ dialog p{margin:10px 0 0;font-size:16px}
 .alt{width:100%;min-height:54px;margin-top:10px;display:grid;place-items:center;font-size:19px;cursor:pointer}
 label:focus-within{outline:4px solid var(--ink);outline-offset:2px}
 input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
-#ali{width:min(100%,52vh,400px);border-radius:24px;touch-action:none;display:block;background:var(--ink);cursor:grab}
-#zm{width:min(100%,400px);height:44px;accent-color:var(--butter)}
-#cmp{display:flex;gap:10px;justify-content:center;width:100%;margin-bottom:6px}
-#cmp canvas{width:min(44%,24vh);border-radius:20px;background:#ffe3ea}
-#face .row{width:100%;text-align:left}#face h3{margin:4px 0 0;font-size:18px;font-weight:400;align-self:start}
+#doll{width:min(100%,46vh,440px);border-radius:26px;display:block;touch-action:none;background:#ffe3ea}
+#vid{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
+#shp{justify-content:safe center;margin:6px 0}#shp .it svg{height:54px}
+#fMsg{margin:8px 0 0;font-size:16px;min-height:24px}
+.two{display:flex;flex-wrap:wrap;gap:8px;width:100%}.two .alt{flex:1 1 30%;font-size:17px;margin-top:0;padding:8px 6px}
 #face .it{color:var(--ink)}
 </style>
 <section id="home" class="scr"><div class="in">
@@ -122,26 +122,21 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
   <div class="tiles"><button id="goMe"><i>📷</i>내 얼굴로</button><button id="goF"><i>👧</i>친구 고르기</button><button id="goA"><i>🖼️</i>앨범</button></div>
 </div></section>
 <section id="face" class="scr off">
-  <div class="in" id="f1"><canvas id="meC" width="480" height="480" style="width:min(64%,34vh);border-radius:50%;margin-bottom:14px" role="img" aria-label="내 아바타"></canvas>
-    <h2>내 아바타 만들기</h2><p>얼굴 사진을 보고 닮은 그림 친구를 만들어요. 사진은 이 휴대폰 안에서만 쓰고, 앱에 저장하지 않아요.</p>
-    <button class="big" id="play" hidden>내 아바타로 놀기</button>
-    <label class="big" id="shoot" style="margin-top:10px"><span>📷 얼굴 찍기</span><input type="file" id="fCam" accept="image/*" capture="user"></label>
-    <label class="alt"><span>사진첩에서 고르기</span><input type="file" id="fPic" accept="image/*"></label>
-    <button class="alt" id="fBack">첫 화면으로</button><p id="fMsg" role="status" style="margin-top:10px"></p></div>
-  <div class="in" id="f2" hidden><h2>얼굴을 맞춰 주세요</h2><p>사진을 밀고 당겨서 눈과 턱을 선에 맞춰요.</p>
-    <canvas id="ali" width="720" height="760" role="img" aria-label="사진 맞추기"></canvas>
-    <input type="range" id="zm" min="0" max="100" aria-label="사진 크기">
-    <button class="big" id="mk">이대로 만들기</button><button class="alt" id="re">다른 사진</button></div>
-  <div class="in" id="f3" hidden><h2>닮게 골라 보세요</h2>
-    <div id="cmp"><canvas id="c1" width="360" height="380" role="img" aria-label="내 사진"></canvas><canvas id="c2" width="360" height="380" role="img" aria-label="내 아바타"></canvas></div>
-    <h3>눈</h3><div class="row" id="rE"></div><h3>머리</h3><div class="row" id="rH"></div><div class="row" id="rHC"></div>
-    <h3>피부와 볼</h3><div class="row" id="rS"></div>
-    <button class="big" id="ok" style="margin-top:8px">완성! 꾸미러 가기</button><button class="alt" id="re2">다시 하기</button></div>
+  <div class="in"><h2>내 얼굴로 공주 되기</h2>
+    <canvas id="doll" width="800" height="880" role="img" aria-label="내 얼굴이 들어간 공주"></canvas>
+    <div class="row" id="shp" role="group" aria-label="얼굴형"></div>
+    <video id="vid" playsinline muted></video>
+    <button class="big" id="snap" hidden>찰칵!</button>
+    <label class="big" id="shoot" hidden><span>📷 얼굴 찍기</span><input type="file" id="fCam" accept="image/*" capture="user"></label>
+    <button class="big" id="ok" hidden>좋아요! 꾸미러 가기</button>
+    <p id="fMsg" role="status"></p>
+    <div class="two"><button class="alt" id="fBack">첫 화면</button><button class="alt" id="re" hidden>다시 찍기</button><label class="alt" id="pickL"><span>사진 고르기</span><input type="file" id="fPic" accept="image/*"></label><button class="alt" id="play" hidden>지금 얼굴로 놀기</button><button class="alt" id="del" hidden>내 사진 지우기</button></div></div>
 </section>
 <dialog id="photo"><h2>정말 멋져요!</h2><img id="pic" alt="완성한 사진"><div id="fx"></div>
   <div class="bt"><button id="save">사진 저장</button><button id="more">더 꾸미기</button><button id="next">새 친구</button></div><p id="msg" role="status">앨범에 넣었어요.</p></dialog>
 <dialog id="album"><h2>내 앨범</h2><div id="grid"></div><p id="empty">아직 사진이 없어요. 완성!을 눌러 보세요.</p><div class="bt"><button id="closeA">닫기</button></div></dialog>
 
+<script src="face-data.js" defer></script>
 <script>
 {
 const $=i=>document.getElementById(i), TAU=Math.PI*2;
@@ -173,7 +168,7 @@ const ES={round:[1,1,0,'동글'],soft:[1.080,.780,-.060,'순한'],small:[.800,.8
 const MARKS=[['','없음'],['frec','주근깨'],['dim','보조개'],['mole','점']];
 let me=null; // 사진으로 만든 내 아바타 (색과 모양 번호만 저장, 사진은 저장하지 않음)
 const who=f=>f==='me'&&me?me:FRIENDS[f]||FRIENDS[0];
-const fresh=f=>{const w=who(f);return{f,skin:w.skin,eye:w.eye,style:w.style,hair:w.hair,dress:w.dress,dc:w.dc,es:w.es,mark:w.mark,bang:w.bang,acc:{},bg:'salon',strokes:[]}};
+const fresh=f=>{const w=who(f);return{f,skin:w.skin,eye:w.eye,style:w.style,hair:w.hair,dress:w.dress,dc:w.dc,es:w.es,mark:w.mark,bang:w.bang,ph:w.ph,fs:w.fs,acc:{},bg:'salon',strokes:[]}};
 
 /* ───────── 그리기 도구 ───────── */
 const P=(c,d,f,s,w)=>{const p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(s){c.strokeStyle=s;c.lineWidth=w||3;c.lineCap=c.lineJoin='round';c.stroke(p)}};
@@ -189,18 +184,23 @@ function shape(c,k,x,y,r,f){c.save();c.translate(x,y);c.scale(r/10,r/10);
 
 /* ───────── 화장 레이어: 손가락 자국을 다시 그릴 수 있게 저장 ───────── */
 const FACE='M178 235C178 140 422 140 422 235C422 320 360 385 300 385C240 385 178 320 178 235Z';
+const SHP={egg:['달걀','M186 240C184 148 416 148 414 240C414 322 354 394 300 394C246 394 186 322 186 240Z'],round:['동글','M172 262C172 128 428 128 428 262C428 342 374 392 300 392C226 392 172 342 172 262Z'],heart:['뾰족','M176 236C172 138 428 138 424 236C424 302 344 368 300 396C256 368 176 302 176 236Z'],square:['네모','M178 236C178 138 422 138 422 236L420 322C414 374 362 392 300 392C238 392 186 374 180 322Z']};
+const IMG={}; // 얼굴 사진 (이 휴대폰 안에만 있음)
+const hasPh=s=>!!(s.live||IMG[s.ph]);
 const LIPS='M267 328C280 325 292 324 300 329C308 324 320 325 333 328C328 359 272 359 267 328Z';
 const LIDS='M196 262C196 208 292 208 296 262C290 284 204 284 196 262ZM304 262C308 208 404 208 404 262C396 284 310 284 304 262Z';
-const OX=150,OY=110,SZ=300,K=3;
-function mkPaint(){const o={st:[]};for(const n of['skin','lip','top']){const v=document.createElement('canvas');v.width=v.height=SZ*K;const c=v.getContext('2d');c.setTransform(K,0,0,K,-OX*K,-OY*K);o[n]=c}return o}
+const AX=120,AY=90,OX=150,OY=110,SZ=300,K=3;
+function mkPaint(){const o={st:[],path:FACE,ph:false};for(const n of['skin','lip','top']){const v=document.createElement('canvas');v.width=v.height=SZ*K;const c=v.getContext('2d');c.setTransform(K,0,0,K,-OX*K,-OY*K);o[n]=c}return o}
 function soft(c,x,y,r,col,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00');c.globalAlpha=a;c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.globalAlpha=1}
 const rnd=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)};
 function dab(p,s,x,y){
  const clip=(c,d,fn)=>{c.save();c.clip(new Path2D(d));fn(c);c.restore()};
- if(s.t==='lip')clip(p.lip,LIPS,c=>{c.globalAlpha=.6;E(c,x,y,13,13,s.c);c.globalAlpha=1});
- else if(s.t==='blush')clip(p.skin,FACE,c=>soft(c,x,y,36,s.c,.16));
+ if(p.ph&&s.t==='lip')clip(p.lip,p.path,c=>soft(c,x,y,14,s.c,.34));
+ else if(p.ph&&s.t==='shadow')clip(p.skin,p.path,c=>soft(c,x,y,20,s.c,.2));
+ else if(s.t==='lip')clip(p.lip,LIPS,c=>{c.globalAlpha=.6;E(c,x,y,13,13,s.c);c.globalAlpha=1});
+ else if(s.t==='blush')clip(p.skin,p.path,c=>soft(c,x,y,36,s.c,.16));
  else if(s.t==='shadow')clip(p.skin,LIDS,c=>soft(c,x,y,24,s.c,.34));
- else if(s.t==='glit')clip(p.top,FACE,c=>{for(let i=0;i<2;i++){const q=x*3+y*7+i*11;shape(c,'spark',x+(rnd(q)-.5)*34,y+(rnd(q+1)-.5)*34,3+rnd(q+2)*5,s.c)}});
+ else if(s.t==='glit')clip(p.top,p.path,c=>{for(let i=0;i<2;i++){const q=x*3+y*7+i*11;shape(c,'spark',x+(rnd(q)-.5)*34,y+(rnd(q+1)-.5)*34,3+rnd(q+2)*5,s.c)}});
  else if(s.t==='erase'){for(const n of['skin','lip','top']){const c=p[n];c.globalCompositeOperation='destination-out';E(c,x,y,22,22,'#000');c.globalCompositeOperation='source-over'}p.st=p.st.filter(q=>Math.hypot(q.x-x,q.y-y)>26)}
 }
 function seg(p,s,i){const q=s.p,x=q[i],y=q[i+1];
@@ -208,7 +208,7 @@ function seg(p,s,i){const q=s.p,x=q[i],y=q[i+1];
  if(!i){dab(p,s,x,y);return}
  const a=q[i-2],b=q[i-1],step=s.t==='glit'?16:7,n=Math.max(1,Math.round(Math.hypot(x-a,y-b)/step));
  for(let j=1;j<=n;j++)dab(p,s,a+(x-a)*j/n,b+(y-b)*j/n)}
-function repaint(p,s){for(const n of['skin','lip','top'])p[n].clearRect(OX,OY,SZ,SZ);p.st=[];for(const k of s.strokes)for(let i=0;i<k.p.length;i+=2)seg(p,k,i);return p}
+function repaint(p,s){for(const n of['skin','lip','top'])p[n].clearRect(OX,OY,SZ,SZ);p.st=[];p.ph=hasPh(s);p.path=(SHP[s.fs]||[0,FACE])[1];for(const k of s.strokes)for(let i=0;i<k.p.length;i+=2)seg(p,k,i);return p}
 
 /* ───────── 머리 ───────── */
 const CAP='M158 270C136 88 464 88 442 270C440 334 384 362 300 362C216 362 160 334 158 270Z';
@@ -317,7 +317,8 @@ function scene(c,s,p,o={}){
  P(c,'M300 366L300 424',null,s.skin,38);P(c,'M281 384Q300 402 319 384L319 396Q300 412 281 396Z',SH);
  dressDraw(c,s);
  mir(c,()=>{E(c,176,266,18,22,s.skin);E(c,177,268,9,12,'rgba(220,80,90,.22)')});
- P(c,FACE,s.skin);
+ const fp=(SHP[s.fs]||[0,FACE])[1];P(c,fp,s.skin);
+ if(hasPh(s)){c.save();c.clip(new Path2D(fp));if(s.live)s.live(c);else c.drawImage(IMG[s.ph],AX,AY,360,380);c.globalCompositeOperation='multiply';c.drawImage(p.skin.canvas,OX,OY,SZ,SZ);c.drawImage(p.lip.canvas,OX,OY,SZ,SZ);c.restore();P(c,fp,null,s.skin,5)}else{
  mir(c,()=>soft(c,214,318,30,'#ff7d78',.3));
  c.drawImage(p.skin.canvas,OX,OY,SZ,SZ);
  // 눈
@@ -335,6 +336,7 @@ function scene(c,s,p,o={}){
  // 입
  P(c,LIPS,'#ee9292');c.drawImage(p.lip.canvas,OX,OY,SZ,SZ);
  P(c,'M267 328C280 342 320 342 333 328',null,'rgba(120,20,50,.6)',3.500);P(c,'M290 347Q300 350 310 347',null,'rgba(255,255,255,.6)',4);
+ }
  c.drawImage(p.top.canvas,OX,OY,SZ,SZ);
  for(const q of p.st){shape(c,q.k,q.x,q.y,16,'#fff');shape(c,q.k,q.x,q.y,13,q.c)}
  hairFront(c,s,f);accTop(c,s.acc);
@@ -399,7 +401,8 @@ function panel(){
  if(tab==='dress'){list=DRESSES.map(([i,n])=>[i,n,S.dress===i,{...S,dress:i,acc:{},style:'bob'},[130,385,340]]);cols=COLORS.dress;on=S.dc}
  if(tab==='bg')list=BGS.map(([i,n])=>[i,n,S.bg===i,{...S,bg:i},[0,20,740]]);
  if(tab==='makeup'){
-  I.innerHTML=TOOLS.map(([i,n])=>cell(i,n,tool===i,`<svg viewBox="0 0 64 64">${TI[i](i==='eye'?S.eye:pick[i])}</svg>`)).join('');
+  if(hasPh(S)&&tool==='eye')tool='lip';
+  I.innerHTML=TOOLS.filter(t=>!(hasPh(S)&&t[0]==='eye')).map(([i,n])=>cell(i,n,tool===i,`<svg viewBox="0 0 64 64">${TI[i](i==='eye'?S.eye:pick[i])}</svg>`)).join('');
   cols=COLORS[tool]||[];on=tool==='eye'?S.eye:pick[tool];
  }else{
   I.innerHTML=list.map(l=>cell(l[0],l[1],l[2])).join('');
@@ -436,7 +439,7 @@ const any=a=>a[Math.floor(Math.random()*a.length)];
 $('magic').onclick=()=>{mark();
  const L={t:'lip',c:any(COLORS.lip),p:[264,336,300,330,336,336,300,350,270,342]},b=any(COLORS.blush),h=any(COLORS.shadow);
  const both=(t,c,p)=>[{t,c,p},{t,c,p:p.map((v,i)=>i%2?v:600-v)}];
- S.strokes=[L,...both('blush',b,[208,316,226,322,210,326]),...both('shadow',h,[206,252,226,234,250,228,274,236,288,252,250,232,210,248]),{t:'glit',c:any(COLORS.glit),p:[206,300,240,316]},{t:'stick',c:any(COLORS.stick),k:any(SHAPES)[0],p:[384,316]}];
+ S.strokes=hasPh(S)?[...both('blush',b,[236,318,250,324]),{t:'glit',c:any(COLORS.glit),p:[214,290,236,312]},{t:'stick',c:any(COLORS.stick),k:any(SHAPES)[0],p:[380,316]}]:[L,...both('blush',b,[208,316,226,322,210,326]),...both('shadow',h,[206,252,226,234,250,228,274,236,288,252,250,232,210,248]),{t:'glit',c:any(COLORS.glit),p:[206,300,240,316]},{t:'stick',c:any(COLORS.stick),k:any(SHAPES)[0],p:[384,316]}];
  const acc={};for(const g of['head','ear','neck','wing','hand','spec'])if(Math.random()<(g==='head'?.9:g==='spec'?.15:.5))acc[g]=any(ACCS.filter(a=>a[0]===g))[1];
  Object.assign(S,{style:any(HAIRS)[0],hair:any(COLORS.hair),dress:any(DRESSES)[0],dc:any(COLORS.dress),eye:any(COLORS.eye),bg:any(BGS)[0],acc});
  if(tab==='makeup'||tab==='friend')tab='dress';repaint(paint,S);beep('magic');keep();panel();draw()};
@@ -478,66 +481,79 @@ $('go').onclick=()=>{beep('win');enter()};
 $('goF').onclick=()=>{beep('pop');enter('friend')};
 $('goA').onclick=()=>{beep('pop');$('albumB').click()};
 
-/* ───────── 사진 → 그림 아바타 (사진은 밖으로 보내지 않고 저장도 하지 않음) ───────── */
-let ph=null,nw=null,sw={skin:[],hair:[]};
-const step=n=>{for(const i of[1,2,3])$('f'+i).hidden=i!==n;$('face').scrollTop=0};
-function openFace(){ph=null;const s=me?fresh('me'):{...fresh(0),skin:'#ffe0cd'};thumb($('meC'),s,blank,120,70,360,true);$('play').hidden=!me;$('fMsg').textContent='';step(1);$('home').classList.add('off');$('face').classList.remove('off')}
-$('goMe').onclick=()=>{beep('pop');openFace()};
-$('fBack').onclick=()=>{beep('pop');goHome()};
-const useMe=()=>{mark();S=fresh('me');repaint(paint,S);keep();enter('makeup')};
-$('play').onclick=()=>{beep('win');useMe()};
-const AX=120,AY=90; // 맞추기 화면이 보여 주는 그림 좌표의 왼쪽 위
-$('fCam').onchange=$('fPic').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();
- im.onerror=()=>{URL.revokeObjectURL(u);$('fMsg').textContent='이 사진은 열 수 없어요. 다른 사진으로 해 볼까요?'};
- im.onload=async()=>{const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),v=document.createElement('canvas');v.width=Math.max(1,Math.round(im.naturalWidth*k));v.height=Math.max(1,Math.round(im.naturalHeight*k));v.getContext('2d').drawImage(im,0,0,v.width,v.height);URL.revokeObjectURL(u);
-  const base=Math.max(360/v.width,380/v.height);ph={v,base,k:base,x:300-v.width*base/2,y:280-v.height*base/2};
-  try{const b=(await new FaceDetector({maxDetectedFaces:1}).detect(v))[0]?.boundingBox;if(b){ph.k=Math.min(base*6,Math.max(base*.6,235/b.width));ph.x=300-(b.x+b.width/2)*ph.k;ph.y=285-(b.y+b.height/2)*ph.k}}catch{}
-  slider();step(2);aliDraw()};im.src=u};
-const slider=()=>{$('zm').value=Math.log(ph.k/ph.base/.6)/Math.log(10)*100};
-function zoomTo(k,cx=300,cy=268){k=Math.min(ph.base*6,Math.max(ph.base*.6,k));ph.x=cx-(cx-ph.x)*k/ph.k;ph.y=cy-(cy-ph.y)*k/ph.k;ph.k=k}
-const photoOn=(c,m)=>{c.setTransform(1,0,0,1,0,0);c.fillStyle='#fff';c.fillRect(0,0,360*m,380*m);c.setTransform(m,0,0,m,-AX*m,-AY*m);c.drawImage(ph.v,ph.x,ph.y,ph.v.width*ph.k,ph.v.height*ph.k)};
-function aliDraw(){if(!ph)return;const c=$('ali').getContext('2d');photoOn(c,2);
- const o=new Path2D('M100 80H500V500H100Z');o.addPath(new Path2D(FACE));c.fillStyle='rgba(74,23,48,.42)';c.fill(o,'evenodd');
- c.setLineDash([12,10]);P(c,FACE,null,'#ffd84d',5);for(const x of[248,352]){c.beginPath();c.ellipse(x,268,27,17,0,0,TAU);c.stroke()}P(c,'M274 334Q300 350 326 334',null,'#ffd84d',5);c.setLineDash([])}
-{const A=$('ali'),pts=new Map(),pos=e=>{const b=A.getBoundingClientRect();return[AX+(e.clientX-b.left)*360/b.width,AY+(e.clientY-b.top)*380/b.height]};
- A.onpointerdown=e=>{e.preventDefault();try{A.setPointerCapture(e.pointerId)}catch{}pts.set(e.pointerId,pos(e))};
- A.onpointermove=e=>{if(!pts.has(e.pointerId)||!ph)return;const o=[...pts.values()],p=pos(e),q=pts.get(e.pointerId);
-  if(o.length>1){const z=o.find(v=>v!==q),d0=Math.hypot(q[0]-z[0],q[1]-z[1])||1,d1=Math.hypot(p[0]-z[0],p[1]-z[1]);zoomTo(ph.k*d1/d0,z[0],z[1]);slider()}else{ph.x+=p[0]-q[0];ph.y+=p[1]-q[1]}
-  pts.set(e.pointerId,p);aliDraw()};
- A.onpointerup=A.onpointercancel=e=>pts.delete(e.pointerId);
- $('zm').oninput=e=>{if(ph){zoomTo(ph.base*.6*10**(e.target.value/100));aliDraw()}}}
-/* 색 읽기 */
+/* ───────── 내 얼굴: 카메라 화면이 공주 얼굴 자리에 바로 나옴 (사진은 휴대폰 밖으로 보내지 않음) ───────── */
+/* 얼굴 찾기: pico (Nenad Markus, MIT) https://github.com/nenadmarkus/picojs */
+let find=null;
+function finder(){if(find||!window.FACEDATA)return find;const b=Uint8Array.from(atob(FACEDATA),c=>c.charCodeAt(0)),d=new DataView(b.buffer),D=d.getInt32(8,true),N=d.getInt32(12,true),Q=1<<D,code=new Int8Array(N*4*Q),pr=new Float32Array(N*Q),th=new Float32Array(N);let p=16;
+ for(let t=0;t<N;t++){for(let i=0;i<4*Q-4;i++)code[t*4*Q+4+i]=d.getInt8(p++);for(let i=0;i<Q;i++,p+=4)pr[t*Q+i]=d.getFloat32(p,true);th[t]=d.getFloat32(p,true);p+=4}
+ const test=(r,c,s,px,w)=>{r*=256;c*=256;let o=0;for(let t=0;t<N;t++){const z=t*4*Q;let i=1;for(let j=0;j<D;j++){const q=z+4*i;i=2*i+(px[((r+code[q]*s)>>8)*w+((c+code[q+1]*s)>>8)]<=px[((r+code[q+2]*s)>>8)*w+((c+code[q+3]*s)>>8)]?1:0)}o+=pr[t*Q+i-Q];if(o<=th[t])return-1}return o-th[N-1]};
+ return find=(px,w,h,min)=>{const a=[];for(let s=min;s<=Math.min(w,h);s=Math.ceil(s*1.1)){const st=Math.max(1,s*.1|0),o=(s/2+1)|0;for(let r=o;r<=h-o;r+=st)for(let c=o;c<=w-o;c+=st){const q=test(r,c,s,px,w);if(q>0)a.push([r,c,s,q])}}
+  let best=null;for(const m of a){let R=0,C=0,Z=0,W=0;for(const n of a)if(Math.hypot(n[0]-m[0],n[1]-m[1])<m[2]*.25&&n[2]<m[2]*1.4&&n[2]>m[2]/1.4){R+=n[0]*n[3];C+=n[1]*n[3];Z+=n[2]*n[3];W+=n[3]}if(!best||W>best.q)best={r:R/W,c:C/W,s:Z/W,q:W}}
+  return best}}
+const gc=document.createElement('canvas');
+function look(el,w,h,size,min){const f=finder();if(!f)return null;const k=size/Math.max(w,h),W=Math.round(w*k),H=Math.round(h*k);gc.width=W;gc.height=H;const c=gc.getContext('2d',{willReadFrequently:true});c.drawImage(el,0,0,W,H);const d=c.getImageData(0,0,W,H).data,g=new Uint8Array(W*H);for(let i=0;i<g.length;i++)g[i]=(d[4*i]*2+d[4*i+1]*7+d[4*i+2])/10;
+ const b=f(g,W,H,min);return b&&{r:b.r/k,c:b.c/k,s:b.s/k,q:b.q}}
+
+let src=null,shut=true,D=null,strm=null,fs='egg',seen=0,turn=0;
+/* src: 그림 원본. (c,r)=얼굴 가운데, s=얼굴 크기. 어떤 사진이든 얼굴이 같은 자리에 같은 크기로 들어감 */
+const putSrc=c=>{const k=240/src.s;c.save();c.translate(300,273);c.scale(src.mir?-k:k,k);c.drawImage(src.el,-src.c,-src.r,src.w,src.h);c.restore()};
+const guess=(el,w,h,mir)=>({el,w,h,mir,c:w/2,r:h*.48,s:Math.min(w,h)*.62});
+function dollDraw(){const c=$('doll').getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#ffe3ea';c.fillRect(0,0,800,880);c.setTransform(2,0,0,2,-200,-96);scene(c,{...D,fs:src||D.ph?fs:undefined,live:src?putSrc:null},blank,{plain:1})}
+function ui(m){$('snap').hidden=m!=='live';$('shoot').hidden=m!=='file';$('ok').hidden=$('re').hidden=m!=='done';$('pickL').hidden=m==='done';$('play').hidden=$('del').hidden=!me||m==='done';
+ $('fMsg').textContent={live:'얼굴이 보이면 찰칵!을 눌러요',file:'사진은 이 휴대폰에만 저장돼요',done:'손가락으로 얼굴을 움직일 수 있어요',wait:'카메라를 켜고 있어요…'}[m]||''}
+const shapes=()=>{$('shp').innerHTML=Object.entries(SHP).map(([k,[n,d]])=>`<button class="it" data-k="${k}" aria-pressed="${fs===k}"><svg viewBox="150 120 300 290"><path d="${d}" fill="#ffcdb2" stroke="#4a1730" stroke-width="7"/><circle cx="258" cy="262" r="10" fill="#4a1730"/><circle cx="342" cy="262" r="10" fill="#4a1730"/><path d="M268 320q32 28 64 0" fill="none" stroke="#e8274f" stroke-width="9" stroke-linecap="round"/></svg>${n}</button>`).join('')};
+$('shp').onclick=e=>{const b=e.target.closest('button');if(!b)return;fs=b.dataset.k;beep('pop');shapes();dollDraw()};
+function off(){turn++;strm?.getTracks().forEach(t=>t.stop());strm=null;$('vid').srcObject=null}
+async function live(){off();const my=turn;src=null;dollDraw();
+ if(!navigator.mediaDevices?.getUserMedia){ui('file');return}
+ ui('wait');let st;try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:640}},audio:false})}catch{if(my===turn)ui('file');return}
+ if(my!==turn){st.getTracks().forEach(t=>t.stop());return}
+ strm=st;const v=$('vid');v.srcObject=st;try{await v.play()}catch{}
+ let last=0;const loop=t=>{if(my!==turn)return;requestAnimationFrame(loop);if(!v.videoWidth)return;
+  if(!src||src.w!==v.videoWidth){src=guess(v,v.videoWidth,v.videoHeight,true);ui('live');seen=0}
+  if(t-last>130){last=t;const f=look(v,src.w,src.h,240,24);if(f&&f.q>12){const a=seen++?.4:1;src.c+=(f.c-src.c)*a;src.r+=(f.r-src.r)*a;src.s+=(f.s-src.s)*a}}
+  dollDraw()};requestAnimationFrame(loop)}
+/* 사진에서 피부색과 머리색을 읽어 목, 팔, 머리에 맞춤 */
 const hx=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
 function hsl([r,g,b]){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;if(!d)return[0,0,l];const h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return[h*60,d/(1-Math.abs(2*l-1)),l]}
 function rgb(h,s,l){const f=n=>{const k=(n+h/30)%12;return 255*(l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1)))};return[f(0),f(8),f(4)]}
 const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
-function readPhoto(){const v=document.createElement('canvas');v.width=360;v.height=380;const c=v.getContext('2d',{willReadFrequently:true});photoOn(c,1);
- const spot=([x,y])=>{const d=c.getImageData(lim(x-AX-5,0,349),lim(y-AY-5,0,369),11,11).data,o=[0,0,0];for(let i=0;i<d.length;i+=4)for(let j=0;j<3;j++)o[j]+=d[i+j];return o.map(q=>q/(d.length/4))};
- const mid=a=>a.map(spot).sort((p,q)=>hsl(p)[2]-hsl(q)[2])[a.length>>1],far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
- const sk=mid([[228,306],[372,306],[236,318],[364,318],[300,290]]);let ha=mid([[300,140],[262,144],[338,144],[222,156],[378,156]]);
- const okHair=hsl(ha)[2]<.62&&far(ha,sk)>45;if(!okHair)ha=[58,42,38];
- const isH=p=>{const q=spot(p);return far(q,ha)<far(q,sk)&&far(q,ha)<75};
- let[h,t,l]=hsl(sk);if(h>180)h-=360;h=lim(h,10,32);t=lim(t,.4,.9);l=lim(l,.42,.9);
- sw.skin=[0,.06,.12,-.07].map(d=>hx(rgb(h,t,lim(l+d,.36,.92))));
- let[a,b,z]=hsl(ha);sw.hair=[hx(rgb(a,Math.min(b,.6),lim(z,.13,.7))),'#2f2536','#4a2f28','#6b3a2a','#e0933f'];
- const bang=okHair&&[[275,205],[300,205],[325,205]].filter(isH).length>1,long=okHair&&[[185,395],[415,395],[196,425],[404,425],[165,410],[435,410]].filter(isH).length>1;
- nw={skin:sw.skin[0],hair:sw.hair[0],eye:'#5a3420',style:long?'long':'bob',bang:bang?'a':'c',es:'round',mark:'',dress:'gown',dc:'#ff9ec4'}}
-$('mk').onclick=()=>{readPhoto();photoOn($('c1').getContext('2d'),1);beep('magic');step(3);tune()};
-function tune(){const s={...nw,f:'me',acc:{},strokes:[]},bt=(k,v,n,on)=>`<button class="it" data-k="${k}" data-v="${v}" aria-pressed="${on}"><canvas width="128" height="124"></canvas>${n}</button>`,
- co=(k,v,i)=>`<button class="co" data-k="${k}" data-v="${v}" aria-label="색 ${i+1}" aria-pressed="${nw[k]===v}" style="background:${v}"></button>`;
- thumb($('c2'),s,blank,AX,AY,360,true);
- const fill=(id,l,k,h,box)=>{const e=$(id),x=e.scrollLeft;e.innerHTML=h;e.querySelectorAll('canvas').forEach((q,i)=>thumb(q,{...s,[k]:l[i]},blank,...box,true));e.scrollLeft=x};
- const E1=Object.keys(ES);fill('rE',E1,'es',E1.map(v=>bt('es',v,ES[v][3],nw.es===v)).join(''),[190,190,220]);
- fill('rH',HAIRS.map(q=>q[0]),'style',HAIRS.map(([v,n])=>bt('style',v,n,nw.style===v)).join(''),[70,70,460]);
- $('rHC').innerHTML=`<button class="co" data-k="bang" data-v="${nw.bang==='a'?'c':'a'}" style="width:auto;border-radius:24px;padding:0 14px;background:#fff;color:var(--ink)">앞머리 ${nw.bang==='a'?'없애기':'만들기'}</button>`+sw.hair.map((v,i)=>co('hair',v,i)).join('');
- const e=$('rS'),x=e.scrollLeft;e.innerHTML=sw.skin.map((v,i)=>co('skin',v,i)).join('')+MARKS.map(([v,n])=>`<button class="co" data-k="mark" data-v="${v}" aria-pressed="${nw.mark===v}" style="width:auto;border-radius:24px;padding:0 14px;background:#fff;color:var(--ink)">${n}</button>`).join('');e.scrollLeft=x}
-$('f3').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;nw[b.dataset.k]=b.dataset.v;beep('pop');tune()};
-const drop=()=>{ph=null;for(const i of['c1','ali']){const v=$(i);v.width=v.width}};
-$('re').onclick=$('re2').onclick=()=>{drop();openFace()};
-$('ok').onclick=()=>{me=nw;store('banjjak-me',me);drop();beep('win');useMe()};
+function crop(m){const v=document.createElement('canvas');v.width=360*m;v.height=380*m;const c=v.getContext('2d',{willReadFrequently:true});c.fillStyle=D.skin;c.fillRect(0,0,v.width,v.height);c.setTransform(m,0,0,m,-AX*m,-AY*m);putSrc(c);return v}
+function colors(){const c=crop(1).getContext('2d'),spot=([x,y])=>{const d=c.getImageData(x-AX-5,y-AY-5,11,11).data,o=[0,0,0];for(let i=0;i<d.length;i+=4)for(let j=0;j<3;j++)o[j]+=d[i+j];return o.map(q=>q/121)},mid=(a,i)=>a.map(spot).sort((p,q)=>hsl(p)[2]-hsl(q)[2])[i];
+ const k=mid([[250,310],[350,310],[258,322],[342,322],[300,292]],3);let h=mid([[300,130],[272,134],[328,134],[250,146],[350,146]],2);
+ let[a,b,l]=hsl(k);if(a>180)a-=360;D.skin=hx(rgb(lim(a,8,32),lim(b,.35,.9),lim(l,.36,.9)));
+ const[x,y,z]=hsl(h);D.hair=z<.5&&Math.hypot(h[0]-k[0],h[1]-k[1],h[2]-k[2])>50?hx(rgb(x,Math.min(y,.55),lim(z,.14,.5))):'#3a2a26'}
+function frozen(el,w,h,mir,at){const v=document.createElement('canvas'),k=Math.min(1,1200/Math.max(w,h));v.width=Math.max(1,Math.round(w*k));v.height=Math.max(1,Math.round(h*k));v.getContext('2d').drawImage(el,0,0,v.width,v.height);
+ src=guess(v,v.width,v.height,mir);const f=look(v,v.width,v.height,320,30);if(f&&f.q>8)Object.assign(src,{c:f.c,r:f.r,s:f.s});else if(at)Object.assign(src,{c:at.c*k,r:at.r*k,s:at.s*k});
+ off();colors();shapes();ui('done');dollDraw()}
+$('snap').onclick=()=>{if(!src)return;beep('magic');const v=$('vid');frozen(v,src.w,src.h,true,seen?src:null)};
+$('fCam').onchange=$('fPic').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{URL.revokeObjectURL(u);beep('magic');frozen(im,im.naturalWidth,im.naturalHeight,false)};
+ im.onerror=()=>{URL.revokeObjectURL(u);$('fMsg').textContent='이 사진은 열 수 없어요. 다른 사진을 골라 주세요'};im.src=u};
+{const A=$('doll'),pts=new Map(),pos=e=>{const b=A.getBoundingClientRect();return[(e.clientX-b.left)*400/b.width,(e.clientY-b.top)*440/b.height]},up=e=>pts.delete(e.pointerId);
+ A.onpointerdown=e=>{if($('ok').hidden)return;e.preventDefault();try{A.setPointerCapture(e.pointerId)}catch{}pts.set(e.pointerId,pos(e))};
+ A.onpointermove=e=>{if(!pts.has(e.pointerId)||!src||$('ok').hidden)return;const p=pos(e),q=pts.get(e.pointerId),z=[...pts.values()].find(v=>v!==q),lo=Math.min(src.w,src.h);
+  if(z){const a=Math.hypot(q[0]-z[0],q[1]-z[1])||1,b=Math.hypot(p[0]-z[0],p[1]-z[1])||1;src.s=lim(src.s*a/b,lo*.08,lo*1.5)}else{const k=240/src.s;src.c=lim(src.c-(p[0]-q[0])/k*(src.mir?-1:1),0,src.w);src.r=lim(src.r-(p[1]-q[1])/k,0,src.h)}
+  pts.set(e.pointerId,p);dollDraw()};A.onpointerup=A.onpointercancel=up}
+
+const delMsg='내 사진 지우기';
+function openFace(){D={...fresh(me?'me':0),acc:{head:'crown'},dress:'gown',dc:me?me.dc:'#ff9ec4',style:me?me.style:'long',bang:me?me.bang:'c'};fs=me?.fs||'egg';$('del').textContent=delMsg;shapes();$('home').classList.add('off');$('face').classList.remove('off');live()}
+const leave=()=>{off();src=null};
+$('goMe').onclick=()=>{beep('pop');openFace()};
+$('re').onclick=()=>{beep('pop');live()};
+$('fBack').onclick=()=>{beep('pop');leave();goHome()};
+const useMe=()=>{mark();S=fresh('me');repaint(paint,S);keep();enter('makeup')};
+$('play').onclick=()=>{beep('win');leave();useMe()};
+const PK='banjjak-ph-',phKeys=()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(PK))}catch{return[]}};
+function prune(){const u=new Set([me?.ph,S.ph,...load('banjjak-album',[]).map(a=>a.ph)]);for(const k of phKeys())if(!u.has(k.slice(PK.length)))try{localStorage.removeItem(k)}catch{}}
+$('ok').onclick=()=>{const v=crop(1.5),id='p'+Date.now();IMG[id]=v;me={skin:D.skin,hair:D.hair,eye:D.eye,style:D.style,bang:D.bang,dress:'gown',dc:D.dc,ph:id,fs};store('banjjak-me',me);store(PK+id,v.toDataURL('image/jpeg',.86));beep('win');leave();useMe();prune()};
+$('del').onclick=()=>{if($('del').textContent===delMsg){$('del').textContent='정말 지울까요?';return}
+ me=null;store('banjjak-me',null);store('banjjak-album',load('banjjak-album',[]).filter(a=>a.f!=='me'));if(S.f==='me')S=fresh(0);hist=[];$('undo').disabled=true;keep();for(const k of phKeys())try{localStorage.removeItem(k)}catch{}for(const k in IMG)delete IMG[k];repaint(paint,S);beep('pop');leave();goHome()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&strm){leave();dollDraw();ui('file')}});
 
 /* 시작 */
-const start=d=>{me=load('banjjak-me',null);const s=d?.S||load('banjjak-now',null);if(valid(s))S=s;if(d?.tab)tab=d.tab;sound=load('banjjak-snd',true);$('wave').style.display=sound?'':'none';$('snd').setAttribute('aria-pressed',sound);$('undo').disabled=true;repaint(paint,S);panel();draw();if(d?.play)enter();else artDraw()};
+const start=d=>{me=load('banjjak-me',null);const s=d?.S||load('banjjak-now',null);if(valid(s))S=s;if(d?.tab)tab=d.tab;for(const k of phKeys()){const im=new Image();im.onload=()=>{IMG[k.slice(PK.length)]=im;repaint(paint,S);panel();draw();if(!$('home').classList.contains('off'))artDraw()};im.src=load(k,'')}
+ sound=load('banjjak-snd',true);$('wave').style.display=sound?'':'none';$('snd').setAttribute('aria-pressed',sound);$('undo').disabled=true;repaint(paint,S);panel();draw();if(d?.play)enter();else artDraw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,tab,play:$('home').classList.contains('off')&&$('face').classList.contains('off')}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
